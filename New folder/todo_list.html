@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Animated Interactive To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="todo-app">
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <span class="brand-pill">Daily Planner</span>
+          <h1>TaskFlow</h1>
+          <p class="subtitle">Color-code your goals &amp; track your momentum.</p>
+        </div>
+        <div class="status-stack">
+          <span id="progress-badge" class="progress-badge" aria-label="Completion percentage">0% done</span>
+          <span id="momentum-badge" class="momentum-badge">Ready to start</span>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+      </div>
+
+      <div class="stats-strip" aria-label="Task summary">
+        <div class="stat-card">
+          <span class="stat-label">Total</span>
+          <span id="stat-total" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Active</span>
+          <span id="stat-active" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Completed</span>
+          <span id="stat-done" class="stat-value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <form id="todo-form" class="todo-form" autocomplete="off">
+      <div class="input-row">
+        <label for="todo-input" class="sr-only">New task</label>
+        <input
+          id="todo-input"
+          type="text"
+          placeholder="Add a new task… (press / to focus)"
+          aria-label="New task"
+        />
+        <button type="submit" class="btn-add">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Add</span>
+        </button>
+      </div>
+
+      <div class="tag-picker" role="group" aria-label="Choose task category">
+        <span class="tag-picker-label">Category:</span>
+        <button type="button" class="tag-option active" data-tag="work">Work</button>
+        <button type="button" class="tag-option" data-tag="personal">Personal</button>
+        <button type="button" class="tag-option" data-tag="urgent">Urgent</button>
+        <button type="button" class="tag-option" data-tag="study">Study</button>
+      </div>
+    </form>
+
+    <div class="search-row">
+      <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Search tasks…"
+        aria-label="Search tasks"
+      />
+    </div>
+
+    <section class="controls" aria-label="Task filters and summary">
+      <p id="task-count" class="task-count">0 tasks left</p>
+
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="active">Active</button>
+        <button type="button" class="filter-btn" data-filter="done">Done</button>
+      </div>
+
+      <button type="button" id="clear-completed" class="btn-clear">Clear completed</button>
+    </section>
+
+    <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+
+    <div id="empty-state" class="empty-state" hidden>
+      <div class="empty-badge" aria-hidden="true">✨</div>
+      <p id="empty-message">No tasks yet. Add one above to get started!</p>
+    </div>
+
+    <p class="hint-bar">Tip: Double-click any task to edit • Complete all tasks for a celebration!</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text"></span>
+    <button type="button" id="toast-undo" class="toast-undo">Undo</button>
+  </div>
+</body>
+</html>
